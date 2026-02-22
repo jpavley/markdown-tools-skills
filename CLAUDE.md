@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 This is a Claude Code plugin that provides markdown formatting
-commands using `mdformat` + `mdformat-gfm`.
+commands using `mdformat` + `mdformat-gfm` + `mdformat-frontmatter`.
 
 ## Commands
 
@@ -15,14 +15,15 @@ commands using `mdformat` + `mdformat-gfm`.
 - Python 3.x
 - `mdformat` (pip package)
 - `mdformat-gfm` (pip package for GFM table support)
+- `mdformat-frontmatter` (pip package to preserve YAML frontmatter)
 
-Install with: `pip3 install mdformat mdformat-gfm`
+Install with: `pip3 install mdformat mdformat-gfm mdformat-frontmatter`
 
 Or run: `./scripts/install-deps.sh`
 
 ## Testing
 
-The `tests/` directory contains 11 graduated test files:
+The `tests/` directory contains 13 graduated test files:
 
 - test-01: Perfect markdown (idempotency test)
 - test-02: Minor spacing issues (~10%)
@@ -35,3 +36,5 @@ The `tests/` directory contains 11 graduated test files:
 - test-09: Severely broken (~90%)
 - test-10: Empty file (edge case)
 - test-11: Large file (1000+ lines, 7 tables)
+- test-12: YAML frontmatter preservation
+- test-13: Embedded HTML blocks and inline HTML

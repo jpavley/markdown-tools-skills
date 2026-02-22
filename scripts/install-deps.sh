@@ -4,12 +4,12 @@
 
 set -e
 
-echo "Installing mdformat and mdformat-gfm..."
+echo "Installing mdformat, mdformat-gfm, and mdformat-frontmatter..."
 
 if command -v pip3 &>/dev/null; then
-    pip3 install mdformat mdformat-gfm
+    pip3 install mdformat mdformat-gfm mdformat-frontmatter
 elif command -v pip &>/dev/null; then
-    pip install mdformat mdformat-gfm
+    pip install mdformat mdformat-gfm mdformat-frontmatter
 else
     echo "Error: pip3/pip not found. Install Python 3 first."
     exit 1

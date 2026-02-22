@@ -33,7 +33,7 @@ If both fail (mdformat is not installed), use AskUserQuestion:
 
 If yes, run:
 ```
-pip3 install mdformat mdformat-gfm
+pip3 install mdformat mdformat-gfm mdformat-frontmatter
 ```
 
 If installation fails, report the error and stop.
