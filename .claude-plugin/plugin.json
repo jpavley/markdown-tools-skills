@@ -1,0 +1,10 @@
+{
+  "name": "markdown-tools-skills",
+  "version": "1.0.0",
+  "description": "Format markdown files (especially tables) using mdformat + mdformat-gfm",
+  "author": {
+    "name": "John Pavley",
+    "email": "jpavley@gmail.com"
+  },
+  "keywords": ["markdown", "formatting", "tables", "mdformat", "gfm"]
+}
