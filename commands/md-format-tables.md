@@ -10,6 +10,7 @@ You are helping the user format only the tables in a markdown file, leaving all 
 ## Step 1: Validate Input
 
 If `$ARGUMENTS` is empty or not provided, ask the user:
+
 - "Which markdown file should I format tables in? Provide a file path."
 
 Verify the file exists using the Read tool. If it doesn't exist, tell the user and stop.
@@ -17,18 +18,21 @@ Verify the file exists using the Read tool. If it doesn't exist, tell the user a
 ## Step 2: Check mdformat Installation
 
 Run:
-```
+
+```bash
 which mdformat 2>/dev/null || python3 -m mdformat --version 2>/dev/null
 ```
 
 If both fail (mdformat is not installed), use AskUserQuestion:
+
 - **Question:** "mdformat is not installed. Install it with pip3?"
 - **Options:**
   1. **Yes** — Install mdformat and mdformat-gfm via pip3
-  2. **No** — Stop here, I'll install it manually
+  1. **No** — Stop here, I'll install it manually
 
 If yes, run:
-```
+
+```bash
 pip3 install mdformat mdformat-gfm mdformat-frontmatter
 ```
 
@@ -37,7 +41,8 @@ If installation fails, report the error and stop.
 ## Step 3: Create Backup
 
 Copy the original file to a `.bak` backup:
-```
+
+```bash
 cp "$FILE_PATH" "${FILE_PATH}.bak"
 ```
 
@@ -45,7 +50,7 @@ cp "$FILE_PATH" "${FILE_PATH}.bak"
 
 Run this embedded Python script to extract only table-region changes from mdformat output:
 
-```
+```bash
 python3 -c "
 import subprocess, tempfile, shutil, difflib, re, sys
 
@@ -133,6 +138,7 @@ print(f'TABLES_FORMATTED:{changed}')
 ```
 
 Handle the output:
+
 - **NO_TABLES_FOUND** — Tell user: "No tables found in this file."
 - **TABLE_COUNT_MISMATCH** — Warn: "Table structure changed significantly. Applied best-effort table formatting."
 - **TABLES_FORMATTED:N** — Report how many lines changed.
@@ -140,7 +146,8 @@ Handle the output:
 ## Step 5: Show What Changed
 
 Diff the backup against the updated file:
-```
+
+```bash
 diff -u "${FILE_PATH}.bak" "$FILE_PATH" || true
 ```
 
@@ -149,6 +156,7 @@ Summarize: Only table regions should show changes. If non-table content changed,
 ## Step 6: Report
 
 Tell the user:
+
 - How many tables were reformatted
 - Backup location
 - "Non-table content was preserved unchanged."
